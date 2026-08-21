@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Urban Glory — Sistema de Gestión Empresarial para minorista premium de streetwear. Inventario, pedidos y clientes en una sola plataforma.">
+  <title>Urban Glory — Panel de Gestión</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.263.1/dist/umd/lucide.min.js"></script>
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="app-shell" id="appShell">
+
+    <!-- ======= SIDEBAR ======= -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="sidebar-logo">
+        <div class="logo-mark">UG</div>
+        <div class="logo-info">
+          <span class="logo-brand">Urban Glory</span>
+          <span class="logo-tagline">Piezas que elevan el juego 🔥</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+
+        <div class="nav-group">
+          <span class="nav-group-label">Principal</span>
+          <a class="nav-link active" data-page="dashboard" href="#dashboard">
+            <i data-lucide="layout-dashboard" class="nav-icon"></i>
+            <span>Dashboard</span>
+          </a>
+          <a class="nav-link" data-page="catalog" href="#catalog">
+            <i data-lucide="shirt" class="nav-icon"></i>
+            <span>Catálogo</span>
+          </a>
+          <a class="nav-link" data-page="inventory" href="#inventory">
+            <i data-lucide="package" class="nav-icon"></i>
+            <span>Inventario</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-group-label">Operaciones</span>
+          <a class="nav-link" data-page="orders" href="#orders">
+            <i data-lucide="shopping-bag" class="nav-icon"></i>
+            <span>Pedidos</span>
+            <span class="nav-badge" id="pendingBadge"></span>
+          </a>
+          <a class="nav-link" data-page="customers" href="#customers">
+            <i data-lucide="users" class="nav-icon"></i>
+            <span>Clientes</span>
+          </a>
+          <a class="nav-link" data-page="shipments" href="#shipments">
+            <i data-lucide="truck" class="nav-icon"></i>
+            <span>Envíos</span>
+          </a>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-group-label">Análisis</span>
+          <a class="nav-link" data-page="analytics" href="#analytics">
+            <i data-lucide="bar-chart-2" class="nav-icon"></i>
+            <span>Analítica</span>
+          </a>
+        </div>
+
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="location-pills">
+          <span class="loc-pill active" title="Carmen, Campeche">Carmen</span>
+          <span class="loc-pill" title="Campeche">Campeche</span>
+          <span class="loc-pill" title="Mérida, Yucatán">Mérida</span>
+        </div>
+        <div class="sidebar-user">
+          <div class="s-avatar">AG</div>
+          <div class="s-user-info">
+            <span class="s-user-name">Admin General</span>
+            <span class="s-user-role">Propietario</span>
+          </div>
+          <button class="icon-btn-sm" title="Configuración">
+            <i data-lucide="settings"></i>
+          </button>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ======= CONTENT WRAPPER ======= -->
+    <div class="content-wrapper">
+
+      <header class="topbar" id="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" id="sidebarToggle" title="Menú">
+            <i data-lucide="menu"></i>
+          </button>
+          <nav class="breadcrumb" id="breadcrumb" aria-label="Ruta de navegación">
+            <span class="bc-item active">Dashboard</span>
+          </nav>
+        </div>
+
+        <div class="topbar-center">
+          <div class="search-wrap" id="globalSearchWrap">
+            <i data-lucide="search" class="search-icon"></i>
+            <input
+              type="search"
+              id="globalSearch"
+              class="search-input"
+              placeholder="Buscar productos, pedidos, clientes…"
+              autocomplete="off"
+            >
+            <kbd class="search-kbd">Ctrl K</kbd>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="loc-filter-wrap">
+            <i data-lucide="map-pin" class="loc-filter-icon"></i>
+            <select id="locationFilter" class="loc-filter-select">
+              <option value="all">Todas las ubicaciones</option>
+              <option value="carmen">Carmen, Camp.</option>
+              <option value="campeche">Campeche</option>
+              <option value="merida">Mérida</option>
+            </select>
+          </div>
+
+          <button class="icon-btn notif-wrap" id="notifBtn" title="Notificaciones">
+            <i data-lucide="bell"></i>
+            <span class="notif-dot" id="notifDot"></span>
+          </button>
+
+          <a href="storefront.html" target="_blank" class="icon-btn" title="Ver Tienda Online" style="text-decoration:none;position:relative;" id="storefrontLink">
+            <i data-lucide="store"></i>
+          </a>
+
+          <div class="topbar-sep"></div>
+
+          <div class="topbar-user" id="topbarUser">
+            <div class="tu-avatar">AG</div>
+            <span class="tu-name">Admin</span>
+            <i data-lucide="chevron-down" class="tu-chevron"></i>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content" id="pageContent">
+        <!-- Injected by JS router -->
+        <div class="initial-loader">
+          <div class="loader-ring"></div>
+          <span>Cargando Urban Glory…</span>
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <!-- ======= MODAL ======= -->
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-wrap" id="modalWrap" role="dialog" aria-modal="true">
+    <div class="modal-box" id="modalBox">
+      <div class="modal-head" id="modalHead">
+        <h3 class="modal-title" id="modalTitle">Título</h3>
+        <button class="icon-btn modal-close" id="modalClose" title="Cerrar">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- ======= TOAST STACK ======= -->
+  <div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>
+
+  <!-- ======= SCRIPTS ======= -->
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/modules/dashboard.js"></script>
+  <script src="js/modules/catalog.js"></script>
+  <script src="js/modules/inventory.js"></script>
+  <script src="js/modules/orders.js"></script>
+  <script src="js/modules/customers.js"></script>
+  <script src="js/modules/shipments.js"></script>
+  <script src="js/modules/analytics.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

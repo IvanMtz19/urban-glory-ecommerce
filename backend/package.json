@@ -1,0 +1,18 @@
+{
+  "name": "urban-glory-backend",
+  "version": "1.0.0",
+  "description": "Backend for Urban Glory E-commerce",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "setup": "node setup.js",
+    "seed": "node seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.3",
+    "sqlite3": "^5.1.6"
+  }
+}

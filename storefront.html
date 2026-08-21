@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Urban Glory — Piezas que elevan el juego. Gorras y playeras premium multimarca: Boss, Off-White, AllSaints, Barbashats y más.">
+  <title>Urban Glory — Premium Streetwear</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.263.1/dist/umd/lucide.min.js"></script>
+
+  <link rel="stylesheet" href="css/storefront.css">
+</head>
+<body>
+
+  <!-- ======= NAVIGATION ======= -->
+  <header class="sf-nav" id="sfNav">
+    <div class="sf-nav-inner">
+
+      <div class="sf-nav-left">
+        <button class="sf-menu-btn" id="sfMenuBtn">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+
+      <a class="sf-logo" href="storefront.html#home" onclick="SFApp.navigate('home');return false;">
+        <span class="sf-logo-mark">UG</span>
+        <span class="sf-logo-text">Urban Glory</span>
+      </a>
+
+      <nav class="sf-main-nav" id="sfMainNav">
+        <a class="sf-nav-link active" data-page="home"    href="#home">Inicio</a>
+        <a class="sf-nav-link" data-page="catalog"        href="#catalog">Catálogo</a>
+        <a class="sf-nav-link" data-page="catalog-gorras" href="#catalog-gorras">Gorras</a>
+        <a class="sf-nav-link" data-page="catalog-playeras" href="#catalog-playeras">Playeras</a>
+      </nav>
+
+      <div class="sf-nav-actions">
+        <button class="sf-icon-btn" id="sfSearchBtn" title="Buscar">
+          <i data-lucide="search"></i>
+        </button>
+        <a href="index.html" class="sf-icon-btn" title="Panel Admin" style="text-decoration:none;">
+          <i data-lucide="layout-dashboard"></i>
+        </a>
+        <button class="sf-cart-btn" id="sfCartBtn" title="Carrito">
+          <i data-lucide="shopping-bag"></i>
+          <span class="sf-cart-badge" id="sfCartBadge">0</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Search bar (hidden by default) -->
+    <div class="sf-search-bar" id="sfSearchBar">
+      <div class="sf-search-inner">
+        <i data-lucide="search" class="sf-search-icon"></i>
+        <input type="search" id="sfSearchInput" placeholder="Buscar gorras, playeras, marcas…" autocomplete="off">
+        <button class="sf-icon-btn" id="sfSearchClose">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="sf-search-results" id="sfSearchResults"></div>
+    </div>
+  </header>
+
+  <!-- ======= MAIN CONTENT ======= -->
+  <main class="sf-main" id="sfMain">
+    <div class="sf-page-loader" id="sfPageLoader">
+      <div class="sf-loader-ring"></div>
+    </div>
+  </main>
+
+  <!-- ======= CART DRAWER ======= -->
+  <div class="sf-cart-backdrop" id="sfCartBackdrop"></div>
+  <aside class="sf-cart-drawer" id="sfCartDrawer">
+    <div class="sf-cart-head">
+      <h2 class="sf-cart-title">
+        <i data-lucide="shopping-bag" style="width:18px;height:18px;"></i>
+        Mi Carrito
+      </h2>
+      <button class="sf-icon-btn" id="sfCartClose">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="sf-cart-body" id="sfCartBody">
+      <!-- Cart items injected here -->
+    </div>
+    <div class="sf-cart-foot" id="sfCartFoot">
+      <!-- Cart totals and checkout button -->
+    </div>
+  </aside>
+
+  <!-- ======= MOBILE NAV DRAWER ======= -->
+  <div class="sf-mobile-nav-backdrop" id="sfMobileNavBackdrop"></div>
+  <div class="sf-mobile-nav" id="sfMobileNav">
+    <div class="sf-mobile-nav-head">
+      <span class="sf-logo" style="padding:0;">
+        <span class="sf-logo-mark" style="width:28px;height:28px;font-size:0.7rem;">UG</span>
+        <span class="sf-logo-text">Urban Glory</span>
+      </span>
+      <button class="sf-icon-btn" id="sfMobileNavClose"><i data-lucide="x"></i></button>
+    </div>
+    <nav class="sf-mobile-nav-links">
+      <a class="sf-mobile-nav-link" data-page="home" href="#home" onclick="SFApp.navigate('home');SFApp.closeMobileNav();return false;">Inicio</a>
+      <a class="sf-mobile-nav-link" data-page="catalog" href="#catalog" onclick="SFApp.navigate('catalog');SFApp.closeMobileNav();return false;">Catálogo Completo</a>
+      <a class="sf-mobile-nav-link" href="#" onclick="SFApp.navigate('catalog','gorra');SFApp.closeMobileNav();return false;">Gorras</a>
+      <a class="sf-mobile-nav-link" href="#" onclick="SFApp.navigate('catalog','playera');SFApp.closeMobileNav();return false;">Playeras</a>
+      <div style="margin-top:24px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.07);">
+        <a href="index.html" class="sf-mobile-nav-link" style="opacity:0.5;font-size:0.8rem;">← Panel de Administración</a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ======= TOAST ======= -->
+  <div class="sf-toast-stack" id="sfToastStack"></div>
+
+  <!-- ======= SCRIPTS ======= -->
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/storefront/home.js"></script>
+  <script src="js/storefront/catalog-sf.js"></script>
+  <script src="js/storefront/product-sf.js"></script>
+  <script src="js/storefront/cart-sf.js"></script>
+  <script src="js/storefront/checkout-sf.js"></script>
+  <script src="js/storefront/sfapp.js"></script>
+
+</body>
+</html>
