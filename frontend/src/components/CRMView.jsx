@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
+const API = import.meta.env.VITE_API_URL || '/api';
+
 // ── Avatar por iniciales ─────────────────────────────────────────────────────
 function Avatar({ name }) {
   const initials = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
@@ -18,7 +20,7 @@ export default function CRMView({ authHeaders }) {
   const [error,     setError]     = useState(null);
 
   useEffect(() => {
-    fetch('/api/customers', { headers: authHeaders })
+    fetch(`${API}/customers`, { headers: authHeaders })
       .then(r => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();

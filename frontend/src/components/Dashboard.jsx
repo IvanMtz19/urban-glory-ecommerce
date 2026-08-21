@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
 import ItemCard from './ItemCard';
 
-export default function Dashboard({ apiUrl }) {
+const API = import.meta.env.VITE_API_URL || '/api';
+
+export default function Dashboard() {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -9,7 +11,7 @@ export default function Dashboard({ apiUrl }) {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch(`${apiUrl}/products`);
+        const response = await fetch(`${API}/products`);
         
         if (!response.ok) {
           throw new Error(`Error de conexión: ${response.status} ${response.statusText}`);
@@ -26,7 +28,7 @@ export default function Dashboard({ apiUrl }) {
     };
 
     fetchData();
-  }, [apiUrl]);
+  }, []);
 
   if (loading) {
     return <div className="loading">LOADING COLLECTION...</div>;

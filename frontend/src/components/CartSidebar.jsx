@@ -1,6 +1,8 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useCart } from '../context/CartContext';
 
+const API = import.meta.env.VITE_API_URL || '/api';
+
 export default function CartSidebar({ open, onClose, onRequestLogin, authHeaders, user }) {
   const { items, removeFromCart, updateQty, clearCart, cartTotal } = useCart();
 
@@ -8,7 +10,7 @@ export default function CartSidebar({ open, onClose, onRequestLogin, authHeaders
     if (!user) { onRequestLogin(); return; }
     try {
       for (const item of items) {
-        await fetch('/api/orders', {
+        await fetch(`${API}/orders`, {
           method: 'POST',
           headers: authHeaders,
           body: JSON.stringify({

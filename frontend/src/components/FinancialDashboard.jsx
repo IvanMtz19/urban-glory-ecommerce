@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
+const API = import.meta.env.VITE_API_URL || '/api';
+
 // ── Stat Card ───────────────────────────────────────────────────────────────
 function StatCard({ label, value, sub, color = '#ffffff' }) {
   return (
@@ -39,7 +41,7 @@ export default function FinancialDashboard({ authHeaders }) {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch('/api/analytics', { headers: authHeaders })
+    fetch(`${API}/analytics`, { headers: authHeaders })
       .then(r => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();

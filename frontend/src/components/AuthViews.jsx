@@ -5,7 +5,7 @@ import FinancialDashboard from './FinancialDashboard';
 import CRMView            from './CRMView';
 import KanbanView         from './KanbanView';
 
-const API = '/api';
+const API = import.meta.env.VITE_API_URL || '/api';
 
 // ── My Orders (customer view) ─────────────────────────────────────────────────
 function MyOrders({ authHeaders }) {

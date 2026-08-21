@@ -11,7 +11,7 @@ import ProductDetailModal    from './components/ProductDetailModal';
 import CartSidebar           from './components/CartSidebar';
 import { MyOrders, AdminAddProduct } from './components/AuthViews';
 
-const API = '/api';
+const API = import.meta.env.VITE_API_URL || '/api';
 
 // ── Product Card ──────────────────────────────────────────────────────────────
 function ProductCard({ product, onClick }) {

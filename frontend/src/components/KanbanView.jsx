@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+const API = import.meta.env.VITE_API_URL || '/api';
+
 const COLUMNS = [
   { key: 'pendiente', label: 'PENDIENTE',            color: '#fb923c' },
   { key: 'empaque',   label: 'EMPAQUE (CUBREPOLVOS)', color: '#60a5fa' },
@@ -58,7 +60,7 @@ export default function KanbanView({ authHeaders }) {
   const [error,   setError]   = useState(null);
 
   const fetchOrders = () => {
-    fetch('/api/orders', { headers: authHeaders })
+    fetch(`${API}/orders`, { headers: authHeaders })
       .then(r => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();
@@ -70,7 +72,7 @@ export default function KanbanView({ authHeaders }) {
   useEffect(() => { fetchOrders(); }, []);
 
   const moveOrder = async (order, newStatus) => {
-    await fetch(`/api/orders/${order.id}`, {
+    await fetch(`${API}/orders/${order.id}`, {
       method: 'PATCH',
       headers: authHeaders,
       body: JSON.stringify({ status: newStatus }),
@@ -80,7 +82,7 @@ export default function KanbanView({ authHeaders }) {
 
   const togglePacking = async (order) => {
     const next = order.premium_packaging_ready === 1 ? 0 : 1;
-    await fetch(`/api/orders/${order.id}`, {
+    await fetch(`${API}/orders/${order.id}`, {
       method: 'PATCH',
       headers: authHeaders,
       body: JSON.stringify({ premium_packaging_ready: next }),

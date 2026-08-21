@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const API = '/api';
+const API = import.meta.env.VITE_API_URL || '/api';
 
 export default function LoginModal({ onAuth, onClose }) {
   const [mode,    setMode]   = useState('login'); // 'login' | 'register'
